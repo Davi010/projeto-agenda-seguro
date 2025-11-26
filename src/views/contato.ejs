@@ -1,0 +1,73 @@
+<%- include('includes/head.ejs') %>
+<%- include('includes/nav.ejs') %>
+    
+<div class="container">
+    <div class="row">
+        <div class="col-lg-2"></div>
+
+        <div class="my-5 col-lg-8">
+            <h1 class="text-center">Cadastro de Contatos</h1>
+            <p class="text-center">Cadastre os contatos aqui</p>
+
+             <form action="/contato/criado" class="needs-validation col g-3" method="POST" novalidate>
+                           <input type="hidden" name="_csrf" value= "<%= csrfToken %>" >
+
+                            <div class="col-auto mb-3">
+                                <label for="staticEmail2" class="visually" >Nome</label>
+                                <input type="text" class="form-control" id="ct-name" name="nome" placeholder="Dave..." required>
+                                <div class="invalid-feedback">
+                                    Nome Inválido
+                                </div>
+                                <div class="valid-feedback">
+                                    Pronto
+                                </div>
+                            </div>
+                            <div class="col-auto mb-3">
+                                <label for="staticEmail2" class="visually" >Sobrenome</label>
+                                <input type="text" class="form-control" id="ct-sobrenome" name="sobrenome" placeholder="Rolim..." required>
+                                <div class="invalid-feedback">
+                                    Sobrenome Inválido
+                                </div>
+                                <div class="valid-feedback">
+                                    Pronto
+                                </div>
+                            </div>
+                            <div class="col-auto mb-3">
+                                <label for="staticEmail2" class="visually" >Email</label>
+                                <input type="text" class="form-control" id="ct-email" name="email" placeholder="email@example.com" required>
+                                <div class="invalid-feedback">
+                                    Email Inválido
+                                </div>
+                                <div class="valid-feedback">
+                                    Pronto
+                                </div>
+                            </div>
+                            <div class="col-auto mb-3">
+                                <label for="staticEmail2" class="visually" >Telefone</label>
+                                <input type="text" class="form-control" id="ct-tel" name="telefone" placeholder="(88) 9 9906-4345" required>
+                                <div class="invalid-feedback">
+                                    Telefone Inválido
+                                </div>
+                                <div class="valid-feedback">
+                                    Pronto
+                                </div>
+                            </div>
+                            
+                            <div class="col-auto">
+                                <button type="submit" class="btn btn-primary mb-3">Cadastrar Contato</button>
+                            </div>
+                        </form>
+        
+        </div>
+
+        
+
+        <%- include('includes/messages.ejs') %>
+
+    </div>
+</div>
+
+<%- include('includes/footer.ejs') %>
+
+
+   

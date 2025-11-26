@@ -1,0 +1,46 @@
+<%- include('includes/head.ejs') %>
+<%- include('includes/nav.ejs') %>
+    
+<div class="container">
+    <div class="row">
+        <div class="col-lg-2"></div>
+
+        <div class="my-5 col-lg-8">
+            <h1 class="text-center">Agenda Edit</h1>
+            <p class="text-center">Seus contatos para editar abaixo</p>
+
+             <form action="/contato/edit/<%= contato.id %>" class="form-ct-edit col g-3" method="POST">
+                           <input type="hidden" name="_csrf" value= "<%= csrfToken %>" >
+
+                            <div class="col-auto mb-3">
+                                <label for="staticEmail2" class="visually" >Nome</label>
+                                <input type="text" class="form-control" id="nameLogin" name="nome" value="<%= contato.nome %>">
+                            </div>
+                            <div class="col-auto mb-3">
+                                <label for="staticEmail2" class="visually" >Sobrenome</label>
+                                <input type="text" class="form-control" id="nameLogin" name="sobrenome" value="<%= contato.sobrenome%>">
+                            </div>
+                            <div class="col-auto mb-3">
+                                <label for="staticEmail2" class="visually" >Email</label>
+                                <input type="text" class="form-control" id="nameLogin" name="email" value="<%= contato.email %>">
+                            </div>
+                            <div class="col-auto mb-3">
+                                <label for="staticEmail2" class="visually" >Telefone</label>
+                                <input type="text" class="form-control" id="nameLogin" name="telefone" value="<%= contato.telefone %>">
+                            </div>
+                            
+                            <div class="col-auto">
+                                <button type="submit" class="btn btn-primary mb-3">Editar Contato</button>
+                            </div>
+                        </form>
+        
+        </div>
+
+        <%- include('includes/messages.ejs') %>
+
+    </div>
+</div>
+
+<%- include('includes/footer.ejs') %>
+
+   

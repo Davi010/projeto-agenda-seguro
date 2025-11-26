@@ -1,0 +1,36 @@
+<%- include('includes/head.ejs') %>
+<%- include('includes/nav.ejs') %>
+    
+<div class="container">
+    <div class="row">
+        <div class="col-lg-2"></div>
+
+        <div class="my-5 col-lg-8">
+            <h1 class="text-center">Agenda</h1>
+            <p class="text-center">Contatos Abaixo</p>
+        </div>
+
+        <%- include('includes/messages.ejs') %>
+
+        <div class="responsive-table">
+            <table class="table my-3">
+                <% contatos.forEach(contato => { %>
+                    <tr>
+                        <td><%= contato.nome %></td>
+                        <td><%= contato.sobrenome %></td>
+                        <td><%= contato.email %></td>
+                        <td><%= contato.telefone %></td>
+                        <td><a href="/contato/edit/<%= contato.id %>">Editar</a> </td>
+                        <td><a href="/contato/delete/<%= contato.id %>" class="text-danger">Deletar</a> </td>
+                    </tr>     
+                <% }); %>
+            </table>
+        </div>
+
+        <div class="col-lg-2"></div>
+    </div>
+</div>
+
+<%- include('includes/footer.ejs') %>
+
+   

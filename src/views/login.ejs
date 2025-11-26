@@ -1,0 +1,60 @@
+<%- include('includes/head.ejs') %>
+    <%- include('includes/nav.ejs') %>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-2"></div>
+                
+                <div class="my-5 col-lg-8">
+                    <h1 class="text-center">Crie sua conta ou Entre</h1>
+                    <p class="text-center">Abaixo as opções</p>
+
+                    <%- include('includes/messages.ejs') %>
+
+                    <div class="col-lg">
+                        <form action="/login/logado" class="col g-3" method="POST">
+                           <input type="hidden" name="_csrf" value= "<%= csrfToken %>" >
+                            <h4>Fazer Login</h4>
+
+                            <div class="col-auto mb-3">
+                                <label for="staticEmail2" class="visually-hidden" >Email</label>
+                                <input type="text" class="form-control" id="nameLogin" name="email" placeholder="email@example.com">
+
+                            </div>
+                            <div class="col-auto mb-3">
+                                <label for="inputPassword2" class="visually-hidden" >Password</label>
+                                <input type="password" class="form-control" id="senhaLogin" name="senha" placeholder="Password">
+                            </div>
+                            <div class="col-auto">
+                                <button type="submit" class="btn btn-primary mb-3">Fazer Login</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="col-lg">
+                        <form action="/login/register" class="col g-3" method="POST">
+                            <input type="hidden" name="_csrf" value= "<%= csrfToken %>">
+
+                            <h4>Fazer Cadastro</h4>
+
+                            <div class="col-auto mb-3">
+                                <label for="staticEmail2" class="visually-hidden" >Email</label>
+                                <input type="text" class="form-control" id="nameRegister" name="email" placeholder="email@example.com">
+                            </div>
+                            <div class="col-auto mb-3">
+                                <label for="inputPassword2" class="visually-hidden">Password</label>
+                                <input type="password" class="form-control" id="senhaRegister" name="senha" placeholder="Password">
+                            </div>
+                            <div class="col-auto">
+                                <button type="submit" class="btn btn-primary mb-3">Fazer Cadastro</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+
+                <div class="col-lg-2"></div>
+            </div>
+        </div>
+
+        <%- include('includes/footer.ejs') %>
